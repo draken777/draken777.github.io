@@ -360,20 +360,88 @@ code {
 
 .project-text > .fine-print { margin: 14px 0 0; font-size: 0.85rem; }
 
-/* Lectova screenshot */
+/* Lectova home page, rebuilt in HTML */
 
-.lectova-shot {
-    padding: 10px;
-    background: var(--surface);
+.lectova-mock {
+    --lv-purple: #5B47E0;
+    --lv-board: #1F4D3F;
+    --lv-frame: #C9A46A;
+    padding: clamp(24px, 4vw, 40px);
+    background: #F4F3EF;
     border: 2px solid var(--ink);
     border-radius: 22px;
     box-shadow: 0 18px 34px -18px rgba(27, 30, 36, 0.45);
 }
-.lectova-shot img {
-    width: 100%;
-    height: auto;
-    border-radius: 14px;
+
+.lm-head {
+    display: flex;
+    flex-direction: column;
+    margin: 0 0 12px;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
 }
+.lm-purple { color: var(--lv-purple); }
+
+.lm-sub {
+    margin: 0 0 24px;
+    max-width: 36ch;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.lm-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1.1fr;
+    align-items: center;
+    gap: 10px;
+}
+
+.lm-board {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 14px 20px;
+    background: var(--lv-board);
+    border: 5px solid var(--lv-frame);
+    border-radius: 14px;
+    transform: rotate(-3deg);
+    box-shadow: 0 12px 24px -14px rgba(27, 30, 36, 0.6);
+}
+.lm-chalk {
+    color: #F2F1EA;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 1rem;
+    white-space: nowrap;
+}
+.lm-chalk.small { font-size: 0.8rem; margin-top: 6px; opacity: 0.85; }
+.lm-line { display: block; height: 4px; width: 90%; border-radius: 2px; background: rgba(242, 241, 234, 0.45); }
+.lm-line.short { width: 60%; }
+
+.lm-arrow { color: var(--lv-purple); }
+
+.lm-note {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 14px 12px;
+    background: #fff;
+    border-radius: 14px;
+    transform: rotate(1.5deg);
+    box-shadow: 0 12px 26px -12px rgba(27, 30, 36, 0.35);
+}
+.lm-meta { color: var(--lv-purple); font-size: 0.72rem; font-weight: 600; }
+.lm-title { font-family: var(--display); font-weight: 700; font-size: 1rem; line-height: 1.2; }
+.lm-formula {
+    align-self: center;
+    margin: 4px 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.15rem;
+}
+.lm-note ul { margin: 0; padding-left: 16px; font-size: 0.78rem; color: var(--muted); line-height: 1.4; }
 
 /* Mafia screenshots in phone frames */
 
@@ -523,6 +591,9 @@ code {
     .small-projects li { flex-direction: column; gap: 6px; }
     .skills div { grid-template-columns: 1fr; gap: 2px; }
     .footer-inner { flex-direction: column; }
+    .lm-row { grid-template-columns: 1fr; justify-items: center; }
+    .lm-arrow { transform: rotate(90deg); }
+    .lm-board, .lm-note { width: 100%; max-width: 260px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
