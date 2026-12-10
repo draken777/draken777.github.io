@@ -1,16 +1,10 @@
-<nav id="navbar">
-    <div class="nav-container">
-        <a href="{{ '/' | relative_url }}" class="logo">Kamran Namazli</a>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="{{ '/' | relative_url }}">Home</a></li>
-            <li><a href="{{ '/about/' | relative_url }}">About</a></li>
-            <li><a href="{{ '/portfolio/' | relative_url }}">Projects</a></li>
-            <li><a href="{{ '/contact/' | relative_url }}">Contact</a></li>
+<header class="site-header">
+    <nav class="nav wrap" aria-label="Main">
+        <a href="{{ '/' | relative_url }}" class="nav-name">Kamran Namazli</a>
+        <ul class="nav-links">
+            <li><a href="{{ '/#work' | relative_url }}">Work</a></li>
+            <li><a href="{{ '/#about' | relative_url }}">About</a></li>
+            <li><a href="{{ '/#contact' | relative_url }}">Contact</a></li>
         </ul>
-        <div class="menu-toggle" id="menuToggle">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-    </div>
-</nav>
+    </nav>
+</header>

@@ -3,38 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ page.title }} - Kamran Namazli</title>
-    
-    <!-- Fonts -->
+    <title>{% if page.title and page.title != "Home" %}{{ page.title }} - {% endif %}Kamran Namazli</title>
+    <meta name="description" content="{{ site.description }}">
+    <meta property="og:title" content="Kamran Namazli, web developer">
+    <meta property="og:description" content="{{ site.description }}">
+    <meta name="theme-color" content="#F6F7F4">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    
-    <!-- Font Awesome for brands (for your Codecademy icons) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/brands.min.css">
+    {% if page.redirect_to %}<meta http-equiv="refresh" content="0; url={{ page.redirect_to | relative_url }}">
+    <link rel="canonical" href="{{ page.redirect_to | relative_url }}">{% endif %}
 </head>
 <body>
-    <div id="app" class="app-wrapper">
-        <!-- Include Navigation -->
-        {% include navigation.html %}
-        
-        <div class="content-wrapper">
-            <!-- Page Content Goes Here -->
-            {{ content }}
-        </div>
-        
-        <!-- Include Footer -->
-        {% include footer.html %}
-    </div>
-    
-    <!-- JavaScript Files -->
-    <script src="{{ '/assets/js/navigation.js' | relative_url }}"></script>
-    <script src="{{ '/assets/js/scroll.js' | relative_url }}"></script>
-    <script src="{{ '/assets/js/animations.js' | relative_url }}"></script>
-    
+    <a class="skip-link" href="#main">Skip to content</a>
+    {% include navigation.html %}
+    <main id="main">
+        {{ content }}
+    </main>
+    {% include footer.html %}
+    <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
 </body>
 </html>

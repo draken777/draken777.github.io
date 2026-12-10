@@ -4,9 +4,165 @@ title: Home
 permalink: /
 ---
 
-<section id="home">
-    <h1>Hi, I’m Kamran 👋</h1>
-    <h2>Welcome to My Website</h2>
-    <p>I’m a motivated learner with a strong interest in technology, problem-solving, and self-development. I enjoy building things, learning new skills, and constantly improving myself through practice and curiosity.</p>
-    <a href="/about/" class="cta-button">Learn More</a>
+<section class="hero wrap">
+    <div class="hero-text">
+        <h1>Kamran<br>Namazli</h1>
+        <p class="lede">I build web apps and games, usually because my friends or classmates need one. IT student at ADA University in Baku.</p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="#work">See my projects</a>
+            <a class="btn" href="mailto:kamrannamazli36@gmail.com">Email me</a>
+        </div>
+    </div>
+
+    <div class="hero-card-area">
+        <button class="role-card" id="roleCard" type="button" aria-pressed="false" aria-label="Role card. Press to reveal my role.">
+            <span class="role-card-inner">
+                <span class="role-face role-back" aria-hidden="true">
+                    <span class="role-back-pattern"></span>
+                    <span class="role-back-label">Tap to reveal my role</span>
+                </span>
+                <span class="role-face role-front">
+                    <span class="role-kicker">Role</span>
+                    <span class="role-title">Web developer</span>
+                    <span class="role-desc">Frontend first, comfortable on the server. Takes ideas all the way to a live URL. Open to internships.</span>
+                    <span class="role-team">Team: TypeScript, React, Node.js</span>
+                </span>
+            </span>
+        </button>
+        <p class="role-note">Same reveal as in my <a href="#mafia">Mafia app</a>, where it decides who the killer is.</p>
+    </div>
+</section>
+
+<section class="work wrap" id="work" aria-labelledby="work-heading">
+    <h2 id="work-heading" class="section-title">Things I've built</h2>
+
+    <article class="project" id="lectova">
+        <div class="project-text">
+            <div class="project-head">
+                <img src="{{ '/assets/images/lectova-icon.png' | relative_url }}" alt="" width="44" height="44" class="project-icon">
+                <h3>Lectova</h3>
+            </div>
+            <p class="project-pitch">Photograph the whiteboard at the end of a lecture and get clean, exam-ready notes, filed by class and week automatically.</p>
+            <p>I made it because my own board photos kept getting lost between screenshots in my gallery. It's a mobile-first web app built for my classmates and me.</p>
+            <ul class="built-list">
+                <li>Next.js 16 with the App Router and strict TypeScript, styled with Tailwind</li>
+                <li>Supabase for sign-in (email and Google), Postgres and photo storage, with row-level security so each student only sees their own notes</li>
+                <li>Claude's vision API turns photos into Markdown notes with LaTeX formulas and highlighted code</li>
+                <li>Auto-sorting by the student's timetable, covered by unit tests with Vitest</li>
+                <li>Shareable read-only links for single notes, deployed on Vercel</li>
+            </ul>
+            <div class="project-links">
+                <a class="btn btn-primary" href="https://www.lectova.app" target="_blank" rel="noopener noreferrer">Open lectova.app</a>
+                <a class="btn" href="https://github.com/draken777/lectova" target="_blank" rel="noopener noreferrer">View code</a>
+            </div>
+        </div>
+
+        <div class="project-visual lectova-visual" aria-hidden="true">
+            <div class="board">
+                <span class="board-line">F = m &middot; a</span>
+                <span class="board-line">v = v<sub>0</sub> + at</span>
+                <span class="board-line small">exam!! &rarr; ch. 4</span>
+            </div>
+            <div class="snap-arrow">
+                <svg viewBox="0 0 80 40" width="80" height="40"><path d="M4 28 C 24 6, 52 6, 70 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M60 24 L72 23 L68 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="note">
+                <span class="note-meta">Physics 1, week 4</span>
+                <span class="note-title">Newton's second law</span>
+                <span class="note-formula"><i>F</i> = <i>m</i><i>a</i></span>
+                <span class="note-bar"></span>
+                <span class="note-bar short"></span>
+                <span class="note-q">Possible exam question</span>
+                <span class="note-bar"></span>
+            </div>
+        </div>
+    </article>
+
+    <article class="project project-flip" id="mafia">
+        <div class="project-text">
+            <div class="project-head">
+                <span class="project-icon mafia-icon" aria-hidden="true">M</span>
+                <h3>Mafia role distributor</h3>
+            </div>
+            <p class="project-pitch">Hand out secret roles for Mafia party games straight to everyone's phone. The host opens a room and friends join with a 4-letter code.</p>
+            <p>No paper, nothing to install, and nobody can peek at someone else's role.</p>
+            <ul class="built-list">
+                <li>Real-time rooms with Node.js and Socket.IO, written in TypeScript with types shared between client and server</li>
+                <li>Roles only exist on the server: shuffled with Fisher-Yates and <code>crypto.randomInt</code>, and each phone receives only its own role</li>
+                <li>Players who refresh or drop get their seat back, and the host role passes on if the host disconnects</li>
+                <li>Rate limits, input cleaning and a strict Content-Security-Policy</li>
+                <li>64 Vitest tests, English and Azerbaijani, and a pixel font I extended with the letter ə</li>
+            </ul>
+            <div class="project-links">
+                <a class="btn btn-primary" href="https://mafia-jyfg.onrender.com/" target="_blank" rel="noopener noreferrer">Play the live demo</a>
+                <a class="btn" href="https://github.com/draken777/mafia" target="_blank" rel="noopener noreferrer">View code</a>
+            </div>
+            <p class="fine-print">Free hosting: the first visit can take up to a minute to wake the server.</p>
+        </div>
+
+        <div class="project-visual phones">
+            <img src="{{ '/assets/images/mafia-home.webp' | relative_url }}" alt="Mafia app home screen, where you enter a name and create or join a room" width="390" height="844" loading="lazy">
+            <img src="{{ '/assets/images/mafia-lobby.webp' | relative_url }}" alt="Host lobby showing the room code and the list of players" width="390" height="844" loading="lazy">
+            <img src="{{ '/assets/images/mafia-card-revealed.webp' | relative_url }}" alt="A revealed role card on a player's phone" width="390" height="844" loading="lazy">
+        </div>
+    </article>
+
+    <h3 class="sub-title">Smaller projects</h3>
+    <ul class="small-projects">
+        <li>
+            <div>
+                <h4>Brainrot Spinner</h4>
+                <p>A Roblox tycoon game in strict Luau, synced with Rojo. The server owns all cash and purchases. In progress.</p>
+            </div>
+            <span class="tags">Luau, Roblox</span>
+        </li>
+        <li>
+            <div>
+                <h4><a href="https://github.com/draken777/blackjack" target="_blank" rel="noopener noreferrer">Blackjack</a></h4>
+                <p>A terminal blackjack game with a proper card and deck model.</p>
+            </div>
+            <span class="tags">Python</span>
+        </li>
+        <li>
+            <div>
+                <h4><a href="https://www.youtube.com/watch?v=coo6dUwcpHQ" target="_blank" rel="noopener noreferrer">3D platformer</a></h4>
+                <p>My first finished game, made in Unity. Watch the gameplay video.</p>
+            </div>
+            <span class="tags">Unity, C#</span>
+        </li>
+        <li>
+            <div>
+                <h4><a href="https://www.youtube.com/watch?v=gud-cYOTMjA" target="_blank" rel="noopener noreferrer">Logic gates from switches</a></h4>
+                <p>NOT, AND, NAND, OR and XOR gates built by hand for a computer architecture class.</p>
+            </div>
+            <span class="tags">Hardware</span>
+        </li>
+    </ul>
+    <p class="more-link"><a href="https://github.com/draken777" target="_blank" rel="noopener noreferrer">Everything else is on my GitHub</a></p>
+</section>
+
+<section class="about wrap" id="about" aria-labelledby="about-heading">
+    <img class="about-photo" src="{{ '/assets/images/profile.webp' | relative_url }}" alt="Kamran Namazli" width="480" height="640" loading="lazy">
+    <div class="about-text">
+        <h2 id="about-heading" class="section-title">About me</h2>
+        <p>I'm an IT student at ADA University. I started with games in Unity and C#, then moved to the web because I wanted to build things my friends could open on their phones right away.</p>
+        <p>Before university I spent six years at TDV-BTL, where I learned to pick up hard topics quickly and keep working under pressure. These days I like taking an idea from a sketch to a live URL, frontend and backend.</p>
+
+        <dl class="skills">
+            <div><dt>Frontend</dt><dd>TypeScript, JavaScript, React, Next.js, HTML, CSS, Tailwind</dd></div>
+            <div><dt>Backend</dt><dd>Node.js, Socket.IO, Supabase, PostgreSQL</dd></div>
+            <div><dt>Games</dt><dd>Unity, C#, Roblox Luau</dd></div>
+            <div><dt>Also</dt><dd>Python, C++, Git, Vitest, Vercel, Render, Docker</dd></div>
+        </dl>
+    </div>
+</section>
+
+<section class="contact wrap" id="contact" aria-labelledby="contact-heading">
+    <h2 id="contact-heading" class="section-title">Let's talk</h2>
+    <p>I'm looking for a web developer internship. The fastest way to reach me is email.</p>
+    <a class="contact-email" href="mailto:kamrannamazli36@gmail.com">kamrannamazli36@gmail.com</a>
+    <ul class="contact-links">
+        <li><a href="https://www.linkedin.com/in/kamran-namazli-446909346/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/draken777" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    </ul>
 </section>

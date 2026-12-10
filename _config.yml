@@ -3,9 +3,9 @@
 # ============ SITE SETTINGS ============
 title: "Kamran Namazli"
 email: "kamrannamazli36@gmail.com"
-description: "Personal website of Kamran Namazli - Game Developer & IT Student at ADA University"
+description: "Kamran Namazli, web developer and IT student at ADA University in Baku. Projects: Lectova and a real-time Mafia role app."
 baseurl: "" # Leave empty for GitHub Pages root
-url: "http://localhost:4000" # Change to your domain for production
+url: "https://draken777.github.io"
 
 # Social links (optional)
 twitter_username: ""
@@ -74,7 +74,7 @@ defaults:
 author: "Kamran Namazli"
 university: "ADA University"
 field: "Information Technology"
-skills: ["Game Development", "Web Design", "C++/C#", "Unity"]
+skills: ["TypeScript", "React", "Next.js", "Node.js", "Unity"]
 github_repo: "https://github.com/draken777/draken777.github.io"
 
 # ============ LIQUID SETTINGS ============
