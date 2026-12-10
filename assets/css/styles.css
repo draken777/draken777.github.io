@@ -13,7 +13,6 @@
 
     --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
     --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
-    --hand: "Caveat", "Comic Sans MS", cursive;
 
     --wrap: 1120px;
     --gutter: clamp(20px, 5vw, 48px);
@@ -361,66 +360,20 @@ code {
 
 .project-text > .fine-print { margin: 14px 0 0; font-size: 0.85rem; }
 
-/* Lectova illustration: board photo turns into a note */
+/* Lectova screenshot */
 
-.lectova-visual {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 8px;
-    padding: 36px 20px;
-    background: var(--blue-soft);
-    border-radius: 24px;
-}
-
-.board {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 20px 18px;
-    background: var(--surface);
-    border: 6px solid #C9CDD3;
-    border-radius: 6px;
-    transform: rotate(-3deg);
-    box-shadow: 0 14px 30px -16px rgba(27, 30, 36, 0.4);
-}
-.board-line {
-    font-family: var(--hand);
-    font-weight: 700;
-    font-size: 1.9rem;
-    line-height: 1.1;
-    color: var(--blue);
-    white-space: nowrap;
-}
-.board-line.small { font-size: 1.4rem; color: var(--red); }
-
-.snap-arrow { color: var(--ink); }
-
-.note {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 18px 16px;
+.lectova-shot {
+    padding: 10px;
     background: var(--surface);
     border: 2px solid var(--ink);
+    border-radius: 22px;
+    box-shadow: 0 18px 34px -18px rgba(27, 30, 36, 0.45);
+}
+.lectova-shot img {
+    width: 100%;
+    height: auto;
     border-radius: 14px;
-    transform: rotate(2deg);
-    box-shadow: 0 14px 30px -16px rgba(27, 30, 36, 0.4);
 }
-.note-meta { font-size: 0.75rem; color: var(--blue); font-weight: 600; }
-.note-title { font-family: var(--display); font-weight: 700; font-size: 1.05rem; line-height: 1.2; }
-.note-formula {
-    align-self: flex-start;
-    padding: 4px 10px;
-    background: var(--board);
-    border-radius: 6px;
-    font-family: "Times New Roman", serif;
-    font-size: 1.15rem;
-}
-.note-q { font-size: 0.75rem; font-weight: 600; color: var(--red); margin-top: 4px; }
-.note-bar { display: block; height: 7px; border-radius: 4px; background: var(--line); }
-.note-bar.short { width: 60%; }
 
 /* Mafia screenshots in phone frames */
 
@@ -567,9 +520,6 @@ code {
 @media (max-width: 560px) {
     .nav-name { font-size: 1rem; }
     .nav-links { gap: 14px; font-size: 0.95rem; }
-    .lectova-visual { grid-template-columns: 1fr; justify-items: center; padding: 28px 20px; }
-    .snap-arrow { transform: rotate(90deg); }
-    .note { width: 100%; max-width: 260px; }
     .small-projects li { flex-direction: column; gap: 6px; }
     .skills div { grid-template-columns: 1fr; gap: 2px; }
     .footer-inner { flex-direction: column; }
